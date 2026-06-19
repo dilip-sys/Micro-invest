@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
-import { Hero, HowItWorks, Criteria, About, FAQ, FinalCTA } from "@/components/site/sections";
+import { Hero, HowItWorks, Criteria, Testimonials, About, FAQ, FinalCTA } from "@/components/site/sections";
 
 export default function Index() {
   return (
@@ -10,6 +10,7 @@ export default function Index() {
         <Hero />
         <HowItWorks />
         <Criteria />
+        <Testimonials />
         <About />
         <FAQ />
         <FinalCTA />

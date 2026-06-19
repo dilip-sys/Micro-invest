@@ -29,6 +29,14 @@ const da: Dict = {
   "trust.t3": "Ingen skjulte gebyrer",
   "trust.t4": "Tre lande, ét fokus",
 
+  "hero.social": "200+ iværksættere finansieret i DK · NO · SE",
+  "hero.card.ref": "Ansøgning",
+  "hero.card.status": "Godkendt",
+  "hero.card.amount": "Godkendt beløb",
+  "hero.card.step1": "Ansøgning modtaget",
+  "hero.card.step2": "Læst af et menneske",
+  "hero.card.step3": "Kapital frigivet",
+
   "how.eyebrow": "Sådan virker det",
   "how.title": "Fra idé til kapital i",
   "how.title.em": "fem skridt.",
@@ -80,6 +88,13 @@ const da: Dict = {
   "faq.a4": "Nej. Alle vilkår står i kontrakten — der er ingen skjulte gebyrer.",
   "faq.q5": "Kan jeg ansøge fra Norge eller Sverige?",
   "faq.a5": "Ja. Vi investerer i iværksættere i Danmark, Norge og Sverige.",
+
+  "tst.eyebrow": "Iværksætterhistorier",
+  "tst.title": "Bygget på",
+  "tst.title.em": "tillid.",
+  "tst.q1": "De læste faktisk min ansøgning og ringede samme uge. Ingen pitch deck, ingen jargon — bare en rigtig samtale.",
+  "tst.q2": "Banken sagde nej tre gange. Micro Invest sagde ja på en uge — og troede på idéen, ikke kun tallene.",
+  "tst.q3": "Pengene kom hurtigt, men rådgivningen bagefter var det, der virkelig rykkede min forretning.",
 
   "cta.title": "Klar til at tage",
   "cta.title.em": "første skridt?",
@@ -192,6 +207,14 @@ const en: Dict = {
   "trust.t3": "No hidden fees",
   "trust.t4": "Three countries, one focus",
 
+  "hero.social": "200+ founders funded across DK · NO · SE",
+  "hero.card.ref": "Application",
+  "hero.card.status": "Approved",
+  "hero.card.amount": "Approved amount",
+  "hero.card.step1": "Application received",
+  "hero.card.step2": "Reviewed by a human",
+  "hero.card.step3": "Capital released",
+
   "how.eyebrow": "How it works",
   "how.title": "From idea to capital in",
   "how.title.em": "five steps.",
@@ -243,6 +266,13 @@ const en: Dict = {
   "faq.a4": "No. All terms are in the contract — there are no hidden fees.",
   "faq.q5": "Can I apply from Norway or Sweden?",
   "faq.a5": "Yes. We invest in founders in Denmark, Norway and Sweden.",
+
+  "tst.eyebrow": "Founder stories",
+  "tst.title": "Built on",
+  "tst.title.em": "trust.",
+  "tst.q1": "They actually read my application and called me the same week. No deck, no jargon — just a real conversation.",
+  "tst.q2": "The bank said no three times. Micro Invest said yes in a week — and believed in the idea, not just the numbers.",
+  "tst.q3": "The money came fast, but the advice afterwards is what really moved my business forward.",
 
   "cta.title": "Ready to take",
   "cta.title.em": "the first step?",
@@ -354,6 +384,14 @@ const no: Dict = {
   "trust.t3": "Ingen skjulte gebyrer",
   "trust.t4": "Tre land, ett fokus",
 
+  "hero.social": "200+ gründere finansiert i DK · NO · SE",
+  "hero.card.ref": "Søknad",
+  "hero.card.status": "Godkjent",
+  "hero.card.amount": "Godkjent beløp",
+  "hero.card.step1": "Søknad mottatt",
+  "hero.card.step2": "Lest av et menneske",
+  "hero.card.step3": "Kapital frigjort",
+
   "how.eyebrow": "Slik fungerer det",
   "how.title": "Fra idé til kapital på",
   "how.title.em": "fem steg.",
@@ -405,6 +443,13 @@ const no: Dict = {
   "faq.a4": "Nei. Alle vilkår står i kontrakten — ingen skjulte gebyrer.",
   "faq.q5": "Kan jeg søke fra Norge eller Sverige?",
   "faq.a5": "Ja. Vi investerer i gründere i Danmark, Norge og Sverige.",
+
+  "tst.eyebrow": "Gründerhistorier",
+  "tst.title": "Bygget på",
+  "tst.title.em": "tillit.",
+  "tst.q1": "De leste faktisk søknaden min og ringte samme uke. Ingen pitch deck, ingen sjargong — bare en ekte samtale.",
+  "tst.q2": "Banken sa nei tre ganger. Micro Invest sa ja på en uke — og trodde på idéen, ikke bare tallene.",
+  "tst.q3": "Pengene kom raskt, men rådgivningen etterpå var det som virkelig løftet bedriften min.",
 
   "cta.title": "Klar til å ta",
   "cta.title.em": "første steg?",
@@ -516,6 +561,14 @@ const se: Dict = {
   "trust.t3": "Inga dolda avgifter",
   "trust.t4": "Tre länder, ett fokus",
 
+  "hero.social": "200+ entreprenörer finansierade i DK · NO · SE",
+  "hero.card.ref": "Ansökan",
+  "hero.card.status": "Godkänd",
+  "hero.card.amount": "Godkänt belopp",
+  "hero.card.step1": "Ansökan mottagen",
+  "hero.card.step2": "Läst av en människa",
+  "hero.card.step3": "Kapital frigjort",
+
   "how.eyebrow": "Så fungerar det",
   "how.title": "Från idé till kapital i",
   "how.title.em": "fem steg.",
@@ -567,6 +620,13 @@ const se: Dict = {
   "faq.a4": "Nej. Alla villkor står i avtalet — inga dolda avgifter.",
   "faq.q5": "Kan jag ansöka från Norge eller Sverige?",
   "faq.a5": "Ja. Vi investerar i entreprenörer i Danmark, Norge och Sverige.",
+
+  "tst.eyebrow": "Entreprenörshistorier",
+  "tst.title": "Byggt på",
+  "tst.title.em": "förtroende.",
+  "tst.q1": "De läste faktiskt min ansökan och ringde samma vecka. Inget pitch deck, ingen jargong — bara ett riktigt samtal.",
+  "tst.q2": "Banken sa nej tre gånger. Micro Invest sa ja på en vecka — och trodde på idén, inte bara siffrorna.",
+  "tst.q3": "Pengarna kom snabbt, men rådgivningen efteråt var det som verkligen lyfte mitt företag.",
 
   "cta.title": "Redo att ta",
   "cta.title.em": "första steget?",
