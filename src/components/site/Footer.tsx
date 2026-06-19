@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Logo } from "./Logo";
 import { useLocale } from "@/hooks/use-locale";
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, ShieldCheck } from "lucide-react";
 
 export function Footer() {
   const { t } = useLocale();
@@ -10,15 +10,19 @@ export function Footer() {
       <div className="container-page grid gap-12 py-16 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo />
-          <p className="mt-4 max-w-sm font-display italic text-muted-foreground">
+          <p className="mt-5 max-w-sm font-display text-lg italic text-muted-foreground">
             {t("footer.tagline")}
           </p>
+          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary">
+            <ShieldCheck className="h-3.5 w-3.5" /> {t("trust.t3")}
+          </div>
         </div>
         <div>
           <h4 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t("footer.product")}</h4>
           <ul className="space-y-2 text-sm">
+            <li><a href="/#why" className="text-muted-foreground hover:text-primary">{t("nav.why")}</a></li>
             <li><a href="/#how" className="text-muted-foreground hover:text-primary">{t("nav.how")}</a></li>
-            <li><a href="/#criteria" className="text-muted-foreground hover:text-primary">{t("nav.criteria")}</a></li>
+            <li><a href="/#safety" className="text-muted-foreground hover:text-primary">{t("nav.safety")}</a></li>
             <li><Link to="/ansog" className="text-muted-foreground hover:text-primary">{t("nav.cta")}</Link></li>
           </ul>
         </div>

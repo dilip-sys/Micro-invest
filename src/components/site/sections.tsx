@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import {
   ArrowRight, ClipboardList, Search, MessageCircle, FileSignature, Rocket,
   Sparkles, ShieldCheck, HeartHandshake, TrendingUp, Clock, Globe2, Coins,
-  Check, Quote,
+  Check, X, Quote, Lock, ReceiptText, KeyRound, Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -60,14 +60,24 @@ export function Hero() {
               </Button>
             </div>
 
+            {/* Reassurance line */}
+            <p className="mt-5 flex items-center justify-center gap-2 text-sm text-muted-foreground lg:justify-start">
+              <ShieldCheck className="h-4 w-4 text-primary" /> {t("hero.cta.note")}
+            </p>
+
             {/* Inline social proof */}
-            <div className="mt-9 flex items-center justify-center gap-3 lg:justify-start">
+            <div className="mt-7 flex items-center justify-center gap-3 lg:justify-start">
               <div className="flex -space-x-2">
                 {["SL", "MH", "AK", "EN"].map((i) => (
                   <Avatar key={i} initials={i} className="h-8 w-8" />
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground">{t("hero.social")}</p>
+              <div className="text-left">
+                <div className="flex items-center gap-0.5 text-primary" aria-hidden>
+                  {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}
+                </div>
+                <p className="mt-0.5 text-sm text-muted-foreground">{t("hero.social")}</p>
+              </div>
             </div>
           </motion.div>
 
@@ -121,10 +131,17 @@ export function Hero() {
               </div>
 
               {/* floating accent badge */}
-              <div className="absolute -right-3 -top-3 hidden rounded-2xl border border-border/60 bg-surface px-4 py-3 shadow-md sm:block">
+              <div className="absolute -right-3 -top-3 hidden animate-float rounded-2xl border border-border/60 bg-surface px-4 py-3 shadow-md sm:block">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-primary" />
                   <span className="text-xs font-medium text-foreground">{t("trust.t3")}</span>
+                </div>
+              </div>
+              {/* floating "human review" badge */}
+              <div className="absolute -bottom-3 -left-3 hidden rounded-2xl border border-border/60 bg-surface px-4 py-3 shadow-md sm:block">
+                <div className="flex items-center gap-2">
+                  <HeartHandshake className="h-4 w-4 text-primary" />
+                  <span className="text-xs font-medium text-foreground">{t("trust.t2")}</span>
                 </div>
               </div>
             </div>
@@ -165,6 +182,90 @@ function TrustMarquee() {
   );
 }
 
+/* --------------------------------------------------------- Proof band */
+
+const PROOF = [1, 2, 3, 4];
+
+export function ProofBand() {
+  const { t } = useLocale();
+  return (
+    <section className="container-page py-16 sm:py-20">
+      <motion.div
+        {...fadeUp}
+        className="panel-navy relative overflow-hidden rounded-3xl px-8 py-12 shadow-lg sm:px-12"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.15]" />
+        <div className="relative grid gap-10 text-center sm:grid-cols-2 lg:grid-cols-4">
+          {PROOF.map((i) => (
+            <div key={i} className="flex flex-col items-center">
+              <div className="font-display text-4xl font-bold text-primary sm:text-5xl">{t(`proof.n${i}`)}</div>
+              <div className="mt-2 text-xs uppercase tracking-[0.16em] text-[hsl(var(--navy-foreground))]/70">
+                {t(`proof.l${i}`)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------- Why us */
+
+const WHY_ROWS = [1, 2, 3, 4];
+
+export function WhyUs() {
+  const { t } = useLocale();
+  return (
+    <section id="why" className="container-page py-24 sm:py-28">
+      <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center">
+        <span className="eyebrow">{t("why.eyebrow")}</span>
+        <h2 className="heading-display mt-4 text-4xl sm:text-5xl">
+          {t("why.title")} <em>{t("why.title.em")}</em>
+        </h2>
+        <p className="mt-4 text-muted-foreground">{t("why.sub")}</p>
+      </motion.div>
+
+      <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }} className="mx-auto mt-14 grid max-w-4xl gap-5 md:grid-cols-2">
+        {/* Them */}
+        <div className="rounded-3xl border border-border/70 bg-background-alt/60 p-7 sm:p-8">
+          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t("why.them")}</div>
+          <ul className="mt-6 space-y-4">
+            {WHY_ROWS.map((i) => (
+              <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
+                  <X className="h-3 w-3" />
+                </span>
+                <span className="line-through decoration-border">{t(`why.row${i}.them`)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Us */}
+        <div className="relative rounded-3xl border border-primary/30 bg-surface p-7 shadow-glow sm:p-8">
+          <div className="flex items-center gap-2">
+            <span className="font-display text-lg font-semibold text-foreground">Micro Invest</span>
+            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">
+              {t("why.us")}
+            </span>
+          </div>
+          <ul className="mt-6 space-y-4">
+            {WHY_ROWS.map((i) => (
+              <li key={i} className="flex items-start gap-3 text-sm font-medium text-foreground">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <Check className="h-3 w-3" />
+                </span>
+                <span>{t(`why.row${i}.us`)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
 /* --------------------------------------------------------- How it works */
 
 const HOW_STEPS = [
@@ -178,36 +279,38 @@ const HOW_STEPS = [
 export function HowItWorks() {
   const { t } = useLocale();
   return (
-    <section id="how" className="container-page py-24 sm:py-28">
-      <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center">
-        <span className="eyebrow">{t("how.eyebrow")}</span>
-        <h2 className="heading-display mt-4 text-4xl sm:text-5xl">
-          {t("how.title")} <em>{t("how.title.em")}</em>
-        </h2>
-        <p className="mt-4 text-muted-foreground">{t("how.sub")}</p>
-      </motion.div>
+    <section id="how" className="bg-background-alt py-24 sm:py-28">
+      <div className="container-page">
+        <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center">
+          <span className="eyebrow">{t("how.eyebrow")}</span>
+          <h2 className="heading-display mt-4 text-4xl sm:text-5xl">
+            {t("how.title")} <em>{t("how.title.em")}</em>
+          </h2>
+          <p className="mt-4 text-muted-foreground">{t("how.sub")}</p>
+        </motion.div>
 
-      <div className="relative mt-16">
-        {/* connecting line (desktop) */}
-        <div className="pointer-events-none absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-border to-transparent md:block" />
-        <div className="grid gap-8 md:grid-cols-5 md:gap-4">
-          {HOW_STEPS.map((s, i) => (
-            <motion.div
-              key={s.k}
-              {...fadeUp}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group relative flex flex-col items-center text-center"
-            >
-              <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-border/70 bg-surface text-primary shadow-sm transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
-                <s.icon className="h-5 w-5" />
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary font-mono text-[10px] font-bold text-primary-foreground">
-                  {i + 1}
-                </span>
-              </div>
-              <h3 className="mt-5 font-display text-lg font-semibold">{t(`how.${s.k}.t`)}</h3>
-              <p className="mt-2 max-w-[15rem] text-sm leading-relaxed text-muted-foreground">{t(`how.${s.k}.d`)}</p>
-            </motion.div>
-          ))}
+        <div className="relative mt-16">
+          {/* connecting line (desktop) */}
+          <div className="pointer-events-none absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-border to-transparent md:block" />
+          <div className="grid gap-8 md:grid-cols-5 md:gap-4">
+            {HOW_STEPS.map((s, i) => (
+              <motion.div
+                key={s.k}
+                {...fadeUp}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="group relative flex flex-col items-center text-center"
+              >
+                <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-border/70 bg-surface text-primary shadow-sm transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                  <s.icon className="h-5 w-5" />
+                  <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-primary font-mono text-[10px] font-bold text-primary-foreground">
+                    {i + 1}
+                  </span>
+                </div>
+                <h3 className="mt-5 font-display text-lg font-semibold">{t(`how.${s.k}.t`)}</h3>
+                <p className="mt-2 max-w-[15rem] text-sm leading-relaxed text-muted-foreground">{t(`how.${s.k}.d`)}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -226,7 +329,7 @@ const CRITERIA = [
 export function Criteria() {
   const { t } = useLocale();
   return (
-    <section id="criteria" className="bg-background-alt py-24 sm:py-28">
+    <section id="criteria" className="py-24 sm:py-28">
       <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
         <motion.div {...fadeUp} className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
           <span className="eyebrow">{t("crit.eyebrow")}</span>
@@ -262,6 +365,49 @@ export function Criteria() {
   );
 }
 
+/* ---------------------------------------------------- Assurance / safety */
+
+const SAFE = [
+  { icon: FileSignature, k: "c1" },
+  { icon: Lock, k: "c2" },
+  { icon: ReceiptText, k: "c3" },
+  { icon: KeyRound, k: "c4" },
+];
+
+export function Assurance() {
+  const { t } = useLocale();
+  return (
+    <section id="safety" className="bg-background-alt py-24 sm:py-28">
+      <div className="container-page">
+        <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center">
+          <span className="eyebrow"><ShieldCheck className="h-3 w-3" /> {t("safe.eyebrow")}</span>
+          <h2 className="heading-display mt-4 text-4xl sm:text-5xl">
+            {t("safe.title")} <em>{t("safe.title.em")}</em>
+          </h2>
+          <p className="mt-4 text-muted-foreground">{t("safe.sub")}</p>
+        </motion.div>
+
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SAFE.map((s, i) => (
+            <motion.div
+              key={s.k}
+              {...fadeUp}
+              transition={{ duration: 0.5, delay: i * 0.07 }}
+              className="card-elevated group flex flex-col p-7 transition-shadow duration-200 hover:shadow-lg"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground">
+                <s.icon className="h-5 w-5" />
+              </span>
+              <h3 className="mt-5 font-display text-lg font-semibold">{t(`safe.${s.k}.t`)}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`safe.${s.k}.d`)}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* --------------------------------------------------------- Testimonials */
 
 const TESTIMONIALS = [
@@ -289,8 +435,11 @@ export function Testimonials() {
             transition={{ duration: 0.5, delay: i * 0.08 }}
             className="card-elevated flex flex-col p-7"
           >
-            <Quote className="h-7 w-7 text-primary/30" />
-            <blockquote className="mt-4 flex-1 text-balance text-[15px] leading-relaxed text-foreground">
+            <div className="flex items-center gap-0.5 text-primary" aria-hidden>
+              {[0, 1, 2, 3, 4].map((s) => <Star key={s} className="h-4 w-4 fill-current" />)}
+            </div>
+            <Quote className="mt-4 h-7 w-7 text-primary/30" />
+            <blockquote className="mt-3 flex-1 text-balance text-[15px] leading-relaxed text-foreground">
               {t(tst.q)}
             </blockquote>
             <figcaption className="mt-6 flex items-center gap-3 border-t border-border/60 pt-5">
@@ -314,7 +463,7 @@ export function Testimonials() {
 export function About() {
   const { t } = useLocale();
   return (
-    <section id="about" className="bg-background-alt py-24 sm:py-28">
+    <section id="about" className="py-24 sm:py-28">
       <div className="container-page grid gap-12 md:grid-cols-2 md:gap-16 md:items-center">
         <motion.div {...fadeUp}>
           <span className="eyebrow">{t("about.eyebrow")}</span>
@@ -322,6 +471,7 @@ export function About() {
             {t("about.title")} <em>{t("about.title.em")}</em>
           </h2>
           <p className="mt-6 text-balance leading-relaxed text-muted-foreground">{t("about.body")}</p>
+          <p className="mt-5 font-display text-lg italic text-foreground">{t("about.sign")}</p>
         </motion.div>
 
         <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }} className="card-elevated divide-y divide-border/70 p-2">
@@ -343,11 +493,12 @@ export function FAQ() {
   const { t } = useLocale();
   const items = [1, 2, 3, 4, 5];
   return (
-    <section id="faq" className="container-page py-24 sm:py-28">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <section id="faq" className="bg-background-alt py-24 sm:py-28">
+      <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
         <motion.div {...fadeUp} className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
           <span className="eyebrow">{t("faq.eyebrow")}</span>
           <h2 className="heading-display mt-4 text-4xl sm:text-5xl">{t("faq.title")}</h2>
+          <p className="mt-4 text-sm text-muted-foreground">{t("faq.sub")}</p>
         </motion.div>
 
         <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }} className="lg:col-span-8">
@@ -370,18 +521,21 @@ export function FAQ() {
 export function FinalCTA() {
   const { t } = useLocale();
   return (
-    <section className="container-page pb-24 sm:pb-28">
-      <motion.div {...fadeUp} className="card-elevated relative overflow-hidden p-12 text-center sm:p-20">
+    <section className="container-page py-24 sm:py-28">
+      <motion.div {...fadeUp} className="panel-navy relative overflow-hidden rounded-3xl p-12 text-center shadow-lg sm:p-20">
         <div className="pointer-events-none absolute inset-0 bg-gradient-hero opacity-80" />
-        <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
+        <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.18]" />
         <div className="relative mx-auto max-w-2xl">
-          <h2 className="heading-display text-4xl sm:text-5xl">
+          <h2 className="heading-display text-4xl text-[hsl(var(--navy-foreground))] sm:text-5xl">
             {t("cta.title")} <em>{t("cta.title.em")}</em>
           </h2>
-          <p className="mt-4 text-muted-foreground">{t("cta.sub")}</p>
+          <p className="mt-4 text-[hsl(var(--navy-foreground))]/75">{t("cta.sub")}</p>
           <Button asChild size="lg" className="mt-8 cursor-pointer rounded-xl px-7 shadow-glow">
             <Link to="/ansog">{t("cta.btn")} <ArrowRight className="ml-1.5 h-4 w-4" /></Link>
           </Button>
+          <p className="mt-5 flex items-center justify-center gap-2 text-sm text-[hsl(var(--navy-foreground))]/70">
+            <Clock className="h-4 w-4 text-primary" /> {t("hero.cta.note")}
+          </p>
         </div>
       </motion.div>
     </section>

@@ -31,8 +31,9 @@ export function Navbar() {
       >
         <Logo />
         <div className="hidden items-center gap-1 md:flex">
+          <a href="/#why" className={linkClass}>{t("nav.why")}</a>
           <a href="/#how" className={linkClass}>{t("nav.how")}</a>
-          <a href="/#criteria" className={linkClass}>{t("nav.criteria")}</a>
+          <a href="/#safety" className={linkClass}>{t("nav.safety")}</a>
           <a href="/#about" className={linkClass}>{t("nav.about")}</a>
           <a href="/#faq" className={linkClass}>{t("nav.faq")}</a>
         </div>
@@ -49,8 +50,9 @@ export function Navbar() {
       {open && (
         <div className="mx-auto mt-2 max-w-[1100px] rounded-2xl border border-border/60 bg-background/95 p-2 shadow-md backdrop-blur-xl md:hidden">
           <div className="flex flex-col gap-1 p-2">
+            <a href="/#why" className={linkClass} onClick={() => setOpen(false)}>{t("nav.why")}</a>
             <a href="/#how" className={linkClass} onClick={() => setOpen(false)}>{t("nav.how")}</a>
-            <a href="/#criteria" className={linkClass} onClick={() => setOpen(false)}>{t("nav.criteria")}</a>
+            <a href="/#safety" className={linkClass} onClick={() => setOpen(false)}>{t("nav.safety")}</a>
             <a href="/#about" className={linkClass} onClick={() => setOpen(false)}>{t("nav.about")}</a>
             <a href="/#faq" className={linkClass} onClick={() => setOpen(false)}>{t("nav.faq")}</a>
             <Button asChild className="mt-2 w-full cursor-pointer rounded-xl">
