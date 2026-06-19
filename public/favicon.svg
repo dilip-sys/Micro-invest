@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" role="img" aria-labelledby="tl">
+  <title id="tl">Micro Invest</title>
+  <text
+    x="50%"
+    y="53%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    font-family="'Playfair Display', Georgia, 'Times New Roman', serif"
+    font-weight="700"
+    font-size="19"
+    letter-spacing="-0.04em"
+  >
+    <tspan fill="hsl(222 47% 8%)">M</tspan><tspan fill="hsl(158 100% 33%)">i</tspan>
+  </text>
+</svg>
