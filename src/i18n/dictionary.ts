@@ -16,6 +16,7 @@ const da: Dict = {
   "nav.faq": "FAQ",
   "nav.cta": "Start ansøgning",
   "nav.admin": "Admin",
+  "nav.skip": "Spring til indhold",
 
   "hero.eyebrow": "Privat kapital · DK · NO · SE",
   "hero.title": "Vi investerer i din",
@@ -237,6 +238,7 @@ const en: Dict = {
   "nav.faq": "FAQ",
   "nav.cta": "Start application",
   "nav.admin": "Admin",
+  "nav.skip": "Skip to content",
 
   "hero.eyebrow": "Private capital · DK · NO · SE",
   "hero.title": "We invest in your",
@@ -457,6 +459,7 @@ const no: Dict = {
   "nav.faq": "FAQ",
   "nav.cta": "Start søknad",
   "nav.admin": "Admin",
+  "nav.skip": "Hopp til innhold",
 
   "hero.eyebrow": "Privat kapital · DK · NO · SE",
   "hero.title": "Vi investerer i din",
@@ -677,6 +680,7 @@ const se: Dict = {
   "nav.faq": "FAQ",
   "nav.cta": "Starta ansökan",
   "nav.admin": "Admin",
+  "nav.skip": "Hoppa till innehåll",
 
   "hero.eyebrow": "Privat kapital · DK · NO · SE",
   "hero.title": "Vi investerar i din",

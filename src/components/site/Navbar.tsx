@@ -6,7 +6,8 @@ import { useLocale } from "@/hooks/use-locale";
 import { Logo } from "./Logo";
 import { ThemeLangControls } from "./ThemeLangControls";
 
-const linkClass = "rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
+const linkClass =
+  "rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground";
 
 export function Navbar() {
   const { t } = useLocale();
@@ -20,43 +21,58 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const links = (
+    <>
+      <a href="/#why" className={linkClass}>{t("nav.why")}</a>
+      <a href="/#how" className={linkClass}>{t("nav.how")}</a>
+      <a href="/#safety" className={linkClass}>{t("nav.safety")}</a>
+      <a href="/#about" className={linkClass}>{t("nav.about")}</a>
+      <a href="/#faq" className={linkClass}>{t("nav.faq")}</a>
+    </>
+  );
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-4">
-      <nav
-        className={`mx-auto flex h-14 max-w-[1100px] items-center justify-between gap-4 rounded-2xl px-4 transition-all duration-300 sm:px-5 ${
-          scrolled || open
-            ? "border border-border/60 bg-background/80 shadow-md backdrop-blur-xl"
-            : "border border-transparent bg-background/30 backdrop-blur-md"
-        }`}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || open
+          ? "border-b border-border bg-background/85 backdrop-blur-xl"
+          : "border-b border-transparent"
+      }`}
+    >
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
       >
+        {t("nav.skip")}
+      </a>
+      <nav className="container-page flex h-16 items-center justify-between gap-4">
         <Logo />
-        <div className="hidden items-center gap-1 md:flex">
-          <a href="/#why" className={linkClass}>{t("nav.why")}</a>
-          <a href="/#how" className={linkClass}>{t("nav.how")}</a>
-          <a href="/#safety" className={linkClass}>{t("nav.safety")}</a>
-          <a href="/#about" className={linkClass}>{t("nav.about")}</a>
-          <a href="/#faq" className={linkClass}>{t("nav.faq")}</a>
-        </div>
+        <div className="hidden items-center gap-1 md:flex">{links}</div>
         <div className="flex items-center gap-2">
           <ThemeLangControls compact />
-          <Button asChild size="sm" className="hidden cursor-pointer rounded-xl shadow-glow md:inline-flex">
-            <Link to="/ansog">{t("nav.cta")} <ArrowRight className="ml-1 h-3.5 w-3.5" /></Link>
+          <Button asChild size="sm" className="hidden cursor-pointer md:inline-flex">
+            <Link to="/ansog">
+              {t("nav.cta")} <ArrowRight className="ml-1 h-3.5 w-3.5" />
+            </Link>
           </Button>
-          <Button variant="ghost" size="icon" className="cursor-pointer md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Menu">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="cursor-pointer md:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Menu"
+            aria-expanded={open}
+          >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
       </nav>
       {open && (
-        <div className="mx-auto mt-2 max-w-[1100px] rounded-2xl border border-border/60 bg-background/95 p-2 shadow-md backdrop-blur-xl md:hidden">
-          <div className="flex flex-col gap-1 p-2">
-            <a href="/#why" className={linkClass} onClick={() => setOpen(false)}>{t("nav.why")}</a>
-            <a href="/#how" className={linkClass} onClick={() => setOpen(false)}>{t("nav.how")}</a>
-            <a href="/#safety" className={linkClass} onClick={() => setOpen(false)}>{t("nav.safety")}</a>
-            <a href="/#about" className={linkClass} onClick={() => setOpen(false)}>{t("nav.about")}</a>
-            <a href="/#faq" className={linkClass} onClick={() => setOpen(false)}>{t("nav.faq")}</a>
-            <Button asChild className="mt-2 w-full cursor-pointer rounded-xl">
-              <Link to="/ansog" onClick={() => setOpen(false)}>{t("nav.cta")}</Link>
+        <div className="border-t border-border bg-background md:hidden">
+          <div className="container-page flex flex-col gap-1 py-4" onClick={() => setOpen(false)}>
+            {links}
+            <Button asChild className="mt-3 w-full cursor-pointer">
+              <Link to="/ansog">{t("nav.cta")}</Link>
             </Button>
           </div>
         </div>

@@ -6,7 +6,7 @@ export default function Index() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
         <ProofBand />
         <WhyUs />

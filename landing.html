@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Micro Invest — Private capital. Human terms.</title>
+
+  <!-- Fonts: Schibsted Grotesk (display/sans) + JetBrains Mono (data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (CDN, for self-contained design handoff) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Schibsted Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            sans: ['Schibsted Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            border: 'hsl(var(--border))',
+            input: 'hsl(var(--input))',
+            ring: 'hsl(var(--ring))',
+            background: 'hsl(var(--background))',
+            'background-alt': 'hsl(var(--background-alt))',
+            foreground: 'hsl(var(--foreground))',
+            surface: 'hsl(var(--surface))',
+            primary: {
+              DEFAULT: 'hsl(var(--primary))',
+              foreground: 'hsl(var(--primary-foreground))',
+              glow: 'hsl(var(--primary-glow))',
+            },
+            secondary: {
+              DEFAULT: 'hsl(var(--secondary))',
+              foreground: 'hsl(var(--secondary-foreground))',
+            },
+            muted: {
+              DEFAULT: 'hsl(var(--muted))',
+              foreground: 'hsl(var(--muted-foreground))',
+            },
+            card: {
+              DEFAULT: 'hsl(var(--card))',
+              foreground: 'hsl(var(--card-foreground))',
+            },
+            navy: {
+              DEFAULT: 'hsl(var(--navy))',
+              foreground: 'hsl(var(--navy-foreground))',
+            },
+          },
+          borderRadius: {
+            lg: 'var(--radius-lg)',
+            md: 'var(--radius)',
+            sm: 'var(--radius-sm)',
+            xl: '1rem',
+          },
+          keyframes: {
+            marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+            'float-y': { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-9px)' } },
+            'draw-y': { from: { transform: 'scaleY(0)' }, to: { transform: 'scaleY(1)' } },
+          },
+          animation: {
+            marquee: 'marquee 40s linear infinite',
+            float: 'float-y 7s ease-in-out infinite',
+            'draw-y': 'draw-y 1.2s cubic-bezier(0.22,1,0.36,1) forwards',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ---------- Micro Invest design tokens — "Nordic Ledger" (light) ---------- */
+    :root {
+      --background: 0 0% 100%;
+      --background-alt: 100 16% 97%;
+      --foreground: 158 34% 11%;
+
+      --card: 0 0% 100%;
+      --card-foreground: 158 34% 11%;
+
+      --primary: 158 64% 22%;
+      --primary-foreground: 0 0% 100%;
+      --primary-glow: 152 48% 42%;
+
+      --secondary: 158 44% 12%;
+      --secondary-foreground: 100 20% 96%;
+
+      --navy: 158 44% 11%;
+      --navy-foreground: 96 22% 95%;
+
+      --muted: 100 14% 95%;
+      --muted-foreground: 158 9% 36%;
+
+      --border: 100 12% 89%;
+      --input: 100 12% 86%;
+      --ring: 158 64% 22%;
+
+      --surface: 0 0% 100%;
+      --surface-elevated: 100 22% 99%;
+      --hairline: 158 34% 11% / 0.08;
+
+      --radius: 0.625rem;
+      --radius-sm: 0.375rem;
+      --radius-lg: 1rem;
+
+      --shadow-sm: 0 1px 2px hsl(158 34% 11% / 0.06);
+      --shadow-md: 0 14px 34px -16px hsl(158 34% 11% / 0.16);
+      --shadow-lg: 0 40px 80px -32px hsl(158 44% 11% / 0.28);
+
+      --gradient-hero: radial-gradient(1100px 520px at 50% -10%, hsl(var(--primary) / 0.07), transparent 60%);
+      --gradient-navy: linear-gradient(165deg, hsl(158 42% 13%) 0%, hsl(160 48% 7%) 100%);
+
+      --font-display: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+      --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { border-color: hsl(var(--border)); }
+    html { scroll-behavior: smooth; }
+    body {
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono, .tabular { font-variant-numeric: tabular-nums; }
+    ::selection { background: hsl(var(--primary) / 0.18); }
+
+    /* ---------- component utilities ---------- */
+    .container-page { margin-inline: auto; width: 100%; max-width: 1180px; padding-inline: 1.5rem; }
+    @media (min-width: 640px) { .container-page { padding-inline: 2rem; } }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.22em; color: hsl(var(--primary));
+    }
+    .eyebrow::before { content: ""; height: 1px; width: 1.75rem; flex-shrink: 0; background: hsl(var(--primary) / 0.45); }
+
+    .heading-display {
+      font-family: var(--font-display); font-weight: 700;
+      line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance;
+    }
+    .heading-display em { font-style: normal; color: hsl(var(--primary)); }
+
+    .stat-figure { font-family: var(--font-display); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+    .card-elevated { background: hsl(var(--surface)); border-radius: 0.75rem; border: 1px solid hsl(var(--border)); box-shadow: var(--shadow-sm); }
+
+    .panel-navy { background: var(--gradient-navy); color: hsl(var(--navy-foreground)); }
+
+    .text-pretty { text-wrap: pretty; }
+
+    .bg-gradient-hero { background: var(--gradient-hero); }
+
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, hsl(var(--foreground) / 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, hsl(var(--foreground) / 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 80%);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 80%);
+    }
+
+    .aurora {
+      background:
+        radial-gradient(42% 50% at 72% 28%, hsl(var(--primary) / 0.16), transparent 70%),
+        radial-gradient(46% 56% at 18% 82%, hsl(var(--primary-glow) / 0.14), transparent 70%);
+    }
+
+    .mark-underline {
+      background-image: linear-gradient(transparent 64%, hsl(var(--primary) / 0.20) 64%);
+      background-repeat: no-repeat;
+    }
+
+    .marquee-mask {
+      -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    }
+
+    /* Primary button */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+      border-radius: var(--radius); background: hsl(var(--primary)); color: hsl(var(--primary-foreground));
+      font-weight: 500; font-size: 0.95rem; padding: 0.65rem 1.5rem; cursor: pointer;
+      transition: background-color .2s, transform .2s; box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover { background: hsl(var(--primary) / 0.92); }
+    .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+
+    /* Accordion */
+    .acc-item { border-bottom: 1px solid hsl(var(--border)); }
+    .acc-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.25rem 0.25rem; text-align: left; font-size: 1rem; font-weight: 600; color: hsl(var(--foreground)); cursor: pointer; background: none; border: 0; }
+    .acc-trigger .chev { transition: transform .25s; color: hsl(var(--muted-foreground)); flex-shrink: 0; }
+    .acc-item[open] .chev { transform: rotate(180deg); }
+    .acc-content { padding: 0 0.25rem 1.25rem; font-size: 0.875rem; line-height: 1.6; color: hsl(var(--muted-foreground)); }
+    summary::-webkit-details-marker { display: none; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s cubic-bezier(0.22,1,0.36,1), transform .6s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee, .animate-float, .animate-draw-y { animation: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main" class="sr-only">Skip to content</a>
+
+  <!-- ============================== NAVBAR ============================== -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors duration-300">
+    <nav class="container-page flex h-16 items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#" aria-label="Micro Invest" class="group inline-flex items-center gap-2.5">
+        <span class="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-primary text-primary-foreground shadow-[var(--shadow-sm)] transition-transform duration-300 group-hover:-translate-y-0.5">
+          <svg viewBox="0 0 36 36" class="h-9 w-9" aria-hidden="true">
+            <rect x="9" y="20" width="3.5" height="7" rx="1" fill="currentColor" opacity="0.55" />
+            <rect x="16.25" y="15" width="3.5" height="12" rx="1" fill="currentColor" opacity="0.8" />
+            <rect x="23.5" y="9" width="3.5" height="18" rx="1" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="hidden flex-col leading-none sm:flex">
+          <span class="font-display text-[15px] font-bold tracking-tight text-foreground">Micro Invest</span>
+          <span class="mt-1 font-mono text-[9px] font-medium uppercase tracking-[0.24em] text-muted-foreground">Private Capital</span>
+        </span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden items-center gap-1 md:flex">
+        <a href="#why" class="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">Why us</a>
+        <a href="#how" class="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">How it works</a>
+        <a href="#safety" class="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">Safety</a>
+        <a href="#about" class="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">About</a>
+        <a href="#faq" class="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">FAQ</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- language / theme placeholder chip -->
+        <span class="hidden items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground sm:inline-flex">🇬🇧 EN</span>
+        <a href="#apply" class="btn-primary btn-sm hidden md:inline-flex">
+          Start application <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+        </a>
+        <button id="menuBtn" class="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground md:hidden" aria-label="Menu">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden border-t border-border bg-background md:hidden">
+      <div class="container-page flex flex-col gap-1 py-4">
+        <a href="#why" class="rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground">Why us</a>
+        <a href="#how" class="rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground">How it works</a>
+        <a href="#safety" class="rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground">Safety</a>
+        <a href="#about" class="rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground">About</a>
+        <a href="#faq" class="rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground">FAQ</a>
+        <a href="#apply" class="btn-primary mt-3 w-full">Start application</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-hero" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 bg-grid opacity-70" aria-hidden="true"></div>
+
+      <div class="container-page relative pt-28 sm:pt-32">
+        <div class="grid items-center gap-14 pb-4 lg:grid-cols-12 lg:gap-10">
+          <!-- Copy -->
+          <div class="lg:col-span-6">
+            <span class="eyebrow">Private capital · DK · NO · SE</span>
+
+            <h1 class="heading-display mt-6 text-[3rem] leading-[1.0] sm:text-6xl lg:text-[4.5rem]">
+              We invest in your <em class="mark-underline">idea.</em>
+            </h1>
+
+            <p class="mt-7 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Micro Invest provides private capital to founders — on human terms. No deck templates. No hidden fees. Just a conversation, a plan, and the capital to get going.
+            </p>
+
+            <div class="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <a href="#apply" class="btn-primary group w-full px-6 sm:w-auto">
+                Start your application
+                <i data-lucide="arrow-right" class="ml-1.5 h-4 w-4"></i>
+              </a>
+              <a href="#how" class="group inline-flex items-center gap-1.5 px-1 text-sm font-medium text-foreground">
+                How it works
+                <i data-lucide="arrow-right" class="h-4 w-4 text-primary"></i>
+              </a>
+            </div>
+
+            <p class="mt-6 flex items-center gap-2 font-mono text-[12px] tracking-tight text-muted-foreground">
+              <i data-lucide="shield-check" class="h-4 w-4 text-primary"></i> No commitment · A human reply within 7 days
+            </p>
+
+            <div class="mt-8 flex items-center gap-3 border-t border-border pt-7">
+              <div class="flex items-center gap-0.5 text-primary" role="img" aria-label="5 / 5">
+                <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+              </div>
+              <p class="text-sm text-muted-foreground">200+ founders funded across DK · NO · SE</p>
+            </div>
+          </div>
+
+          <!-- Visual: reply-promise ledger card -->
+          <div class="relative lg:col-span-6">
+            <div class="pointer-events-none absolute -inset-8 aurora blur-2xl" aria-hidden="true"></div>
+            <div class="relative mx-auto max-w-md">
+              <div class="card-elevated overflow-hidden p-6 shadow-[var(--shadow-lg)] sm:p-7">
+                <!-- header -->
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Application</span>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-primary">
+                    <span class="h-1.5 w-1.5 rounded-full bg-primary"></span> Approved
+                  </span>
+                </div>
+
+                <!-- headline figure -->
+                <div class="mt-7">
+                  <div class="stat-figure text-5xl sm:text-6xl">7 days</div>
+                  <div class="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">To a human reply</div>
+                </div>
+
+                <!-- ledger timeline -->
+                <div class="relative mt-8 border-t border-border pt-7">
+                  <span class="absolute left-[9px] top-7 w-px origin-top bg-primary/30 animate-draw-y" style="height: calc(100% - 3.4rem); animation-delay: 0.5s;" aria-hidden="true"></span>
+                  <ul class="space-y-5">
+                    <li class="relative flex items-center gap-4">
+                      <span class="relative z-10 flex h-[19px] w-[19px] items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-card">
+                        <i data-lucide="check" class="h-3 w-3"></i>
+                      </span>
+                      <span class="text-sm font-medium text-foreground">Application received</span>
+                    </li>
+                    <li class="relative flex items-center gap-4">
+                      <span class="relative z-10 flex h-[19px] w-[19px] items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-card">
+                        <i data-lucide="check" class="h-3 w-3"></i>
+                      </span>
+                      <span class="text-sm font-medium text-foreground">Reviewed by a human</span>
+                    </li>
+                    <li class="relative flex items-center gap-4">
+                      <span class="relative z-10 flex h-[19px] w-[19px] items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-card">
+                        <i data-lucide="check" class="h-3 w-3"></i>
+                      </span>
+                      <span class="text-sm font-medium text-foreground">Capital released</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- footer reassurance -->
+                <div class="mt-7 flex items-center gap-2.5 border-t border-border pt-5 text-sm text-muted-foreground">
+                  <i data-lucide="heart-handshake" class="h-4 w-4 text-primary"></i>
+                  Personal review
+                </div>
+              </div>
+
+              <!-- floating accent badges -->
+              <div class="absolute -right-4 top-6 hidden animate-float rounded-lg border border-border bg-surface px-3.5 py-2.5 shadow-[var(--shadow-md)] sm:block">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="shield-check" class="h-4 w-4 text-primary"></i>
+                  <span class="text-xs font-medium text-foreground">No hidden fees</span>
+                </div>
+              </div>
+              <div class="absolute -bottom-4 -left-4 hidden rounded-lg border border-border bg-surface px-3.5 py-2.5 shadow-[var(--shadow-md)] sm:block">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="globe-2" class="h-4 w-4 text-primary"></i>
+                  <span class="text-xs font-medium text-foreground">Three countries, one focus</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust marquee -->
+      <div class="relative mt-16 border-y border-border bg-background-alt py-4" aria-hidden="true">
+        <div class="marquee-mask overflow-hidden">
+          <div class="animate-marquee flex w-max items-center gap-14 pr-14">
+            <!-- 2x loop -->
+            <div class="flex shrink-0 items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.1em] text-muted-foreground"><i data-lucide="clock" class="h-4 w-4 text-primary"></i><span>Reply within 7 days</span></div>
+            <div class="flex shrink-0 items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.1em] text-muted-foreground"><i data-lucide="heart-handshake" class="h-4 w-4 text-primary"></i><span>Personal review</span></div>
+            <div class="flex shrink-0 items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.1em] text-muted-foreground"><i data-lucide="shield-check" class="h-4 w-4 text-primary"></i><span>No hidden fees</span></div>
+            <div class="flex shrink-0 items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.1em] text-muted-foreground"><i data-lucide="globe-2" class="h-4 w-4 text-primary"></i><span>Three countries, one focus</span></div>
+            <div class="flex shrink-0 items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.1em] text-muted-foreground"><i data-lucide="clock" class="h-4 w-4 text-primary"></i><span>Reply within 7 days</span></div>
+            <div class="flex shrink-0 items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.1em] text-muted-foreground"><i data-lucide="heart-handshake" class="h-4 w-4 text-primary"></i><span>Personal review</span></div>
+            <div class="flex shrink-0 items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.1em] text-muted-foreground"><i data-lucide="shield-check" class="h-4 w-4 text-primary"></i><span>No hidden fees</span></div>
+            <div class="flex shrink-0 items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.1em] text-muted-foreground"><i data-lucide="globe-2" class="h-4 w-4 text-primary"></i><span>Three countries, one focus</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PROOF BAND ============================== -->
+    <section class="container-page py-16 sm:py-20">
+      <dl class="reveal grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-4">
+        <div class="bg-background-alt px-6 py-8 sm:px-8 sm:py-10">
+          <dd class="stat-figure text-4xl text-foreground sm:text-5xl">200+</dd>
+          <dt class="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Founders funded</dt>
+        </div>
+        <div class="bg-background-alt px-6 py-8 sm:px-8 sm:py-10">
+          <dd class="stat-figure text-4xl text-foreground sm:text-5xl">7 days</dd>
+          <dt class="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">To a human reply</dt>
+        </div>
+        <div class="bg-background-alt px-6 py-8 sm:px-8 sm:py-10">
+          <dd class="stat-figure text-4xl text-foreground sm:text-5xl">0 kr.</dd>
+          <dt class="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Hidden fees</dt>
+        </div>
+        <div class="bg-background-alt px-6 py-8 sm:px-8 sm:py-10">
+          <dd class="stat-figure text-4xl text-foreground sm:text-5xl">3</dd>
+          <dt class="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Nordic countries</dt>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============================== WHY US ============================== -->
+    <section id="why" class="container-page py-24 sm:py-28">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <div class="flex justify-center"><span class="eyebrow">Why Micro Invest</span></div>
+        <h2 class="heading-display mt-5 text-[2.1rem] sm:text-4xl lg:text-[2.85rem]">Capital without the <em>gatekeepers.</em></h2>
+        <p class="mt-4 leading-relaxed text-muted-foreground">Banks see a risk profile. Venture funds want a hockey-stick. We see a person with a plan worth backing.</p>
+      </div>
+
+      <div class="reveal mx-auto mt-14 grid max-w-4xl gap-5 md:grid-cols-2">
+        <!-- Them -->
+        <div class="rounded-xl border border-border bg-background-alt p-7 sm:p-8">
+          <div class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Banks &amp; funds</div>
+          <ul class="mt-7 space-y-4">
+            <li class="flex items-start gap-3 text-sm text-muted-foreground"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground"><i data-lucide="x" class="h-3 w-3"></i></span><span>Weeks of waiting, often a templated no</span></li>
+            <li class="flex items-start gap-3 text-sm text-muted-foreground"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground"><i data-lucide="x" class="h-3 w-3"></i></span><span>Judged by a credit score</span></li>
+            <li class="flex items-start gap-3 text-sm text-muted-foreground"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground"><i data-lucide="x" class="h-3 w-3"></i></span><span>Hidden fees and fine print</span></li>
+            <li class="flex items-start gap-3 text-sm text-muted-foreground"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground"><i data-lucide="x" class="h-3 w-3"></i></span><span>Equity taken by default</span></li>
+          </ul>
+        </div>
+
+        <!-- Us -->
+        <div class="relative rounded-xl border border-primary/30 bg-card p-7 shadow-[var(--shadow-md)] sm:p-8">
+          <div class="flex items-center gap-2.5">
+            <span class="font-display text-base font-bold text-foreground">Micro Invest</span>
+            <span class="rounded-full bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-primary">Our way</span>
+          </div>
+          <ul class="mt-7 space-y-4">
+            <li class="flex items-start gap-3 text-sm font-medium text-foreground"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><i data-lucide="check" class="h-3 w-3"></i></span><span>A human reply within 7 days</span></li>
+            <li class="flex items-start gap-3 text-sm font-medium text-foreground"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><i data-lucide="check" class="h-3 w-3"></i></span><span>Judged by people who've built businesses</span></li>
+            <li class="flex items-start gap-3 text-sm font-medium text-foreground"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><i data-lucide="check" class="h-3 w-3"></i></span><span>Plain terms, zero hidden fees</span></li>
+            <li class="flex items-start gap-3 text-sm font-medium text-foreground"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><i data-lucide="check" class="h-3 w-3"></i></span><span>You choose: a loan or a partnership</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HOW IT WORKS ============================== -->
+    <section id="how" class="bg-background-alt py-24 sm:py-28">
+      <div class="container-page">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <div class="flex justify-center"><span class="eyebrow">How it works</span></div>
+          <h2 class="heading-display mt-5 text-[2.1rem] sm:text-4xl lg:text-[2.85rem]">From idea to capital in <em>five steps.</em></h2>
+          <p class="mt-4 leading-relaxed text-muted-foreground">A simple process designed for founders — not finance committees.</p>
+        </div>
+
+        <div class="relative mt-16">
+          <div class="pointer-events-none absolute left-0 right-0 top-7 hidden h-px bg-border md:block" aria-hidden="true"></div>
+          <ol class="grid gap-10 md:grid-cols-5 md:gap-5">
+            <li class="reveal group relative flex flex-col items-start text-left">
+              <div class="relative z-10 flex h-14 w-14 items-center justify-center rounded-lg border border-border bg-card text-primary shadow-[var(--shadow-sm)] transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="clipboard-list" class="h-5 w-5"></i></div>
+              <span class="mt-5 font-mono text-[11px] font-medium text-primary">01</span>
+              <h3 class="mt-1 font-display text-base font-bold">Submit the application</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Tell us about your business or idea. The more concrete, the faster the reply.</p>
+            </li>
+            <li class="reveal group relative flex flex-col items-start text-left">
+              <div class="relative z-10 flex h-14 w-14 items-center justify-center rounded-lg border border-border bg-card text-primary shadow-[var(--shadow-sm)] transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="search" class="h-5 w-5"></i></div>
+              <span class="mt-5 font-mono text-[11px] font-medium text-primary">02</span>
+              <h3 class="mt-1 font-display text-base font-bold">We review it</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">We read it with human eyes — not just a spreadsheet.</p>
+            </li>
+            <li class="reveal group relative flex flex-col items-start text-left">
+              <div class="relative z-10 flex h-14 w-14 items-center justify-center rounded-lg border border-border bg-card text-primary shadow-[var(--shadow-sm)] transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="message-circle" class="h-5 w-5"></i></div>
+              <span class="mt-5 font-mono text-[11px] font-medium text-primary">03</span>
+              <h3 class="mt-1 font-display text-base font-bold">We have a chat</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">If we see a match, we call. Informal and direct.</p>
+            </li>
+            <li class="reveal group relative flex flex-col items-start text-left">
+              <div class="relative z-10 flex h-14 w-14 items-center justify-center rounded-lg border border-border bg-card text-primary shadow-[var(--shadow-sm)] transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="file-signature" class="h-5 w-5"></i></div>
+              <span class="mt-5 font-mono text-[11px] font-medium text-primary">04</span>
+              <h3 class="mt-1 font-display text-base font-bold">We sign</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Written agreement with clear terms. No surprises.</p>
+            </li>
+            <li class="reveal group relative flex flex-col items-start text-left">
+              <div class="relative z-10 flex h-14 w-14 items-center justify-center rounded-lg border border-border bg-card text-primary shadow-[var(--shadow-sm)] transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="rocket" class="h-5 w-5"></i></div>
+              <span class="mt-5 font-mono text-[11px] font-medium text-primary">05</span>
+              <h3 class="mt-1 font-display text-base font-bold">You get going</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Capital is transferred and we follow up with ongoing advice.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CRITERIA ============================== -->
+    <section id="criteria" class="py-24 sm:py-28">
+      <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="reveal lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+          <span class="eyebrow">What we look for</span>
+          <h2 class="heading-display mt-5 text-[2.1rem] sm:text-4xl lg:text-[2.85rem]">Not a pitch deck. <em>A person.</em></h2>
+          <p class="mt-4 leading-relaxed text-muted-foreground">We invest in people, not powerpoints. Here's what matters most.</p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="border-t border-border">
+            <div class="reveal group flex items-start gap-5 border-b border-border py-7">
+              <span class="mt-1 font-mono text-[12px] text-primary">01</span>
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="trending-up" class="h-5 w-5"></i></span>
+              <div><h3 class="font-display text-lg font-bold">A clear idea</h3><p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">You don't need a perfect business plan — you should be able to explain what you do and why.</p></div>
+            </div>
+            <div class="reveal group flex items-start gap-5 border-b border-border py-7">
+              <span class="mt-1 font-mono text-[12px] text-primary">02</span>
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="heart-handshake" class="h-5 w-5"></i></span>
+              <div><h3 class="font-display text-lg font-bold">Honesty</h3><p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">We prefer a realistic plan with risks over a polished picture.</p></div>
+            </div>
+            <div class="reveal group flex items-start gap-5 border-b border-border py-7">
+              <span class="mt-1 font-mono text-[12px] text-primary">03</span>
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="rocket" class="h-5 w-5"></i></span>
+              <div><h3 class="font-display text-lg font-bold">Drive</h3><p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">We invest in people who are already going — even if it's small.</p></div>
+            </div>
+            <div class="reveal group flex items-start gap-5 border-b border-border py-7">
+              <span class="mt-1 font-mono text-[12px] text-primary">04</span>
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="coins" class="h-5 w-5"></i></span>
+              <div><h3 class="font-display text-lg font-bold">Repayment plan</h3><p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">We want to know how you think about paying back. Not a guarantee — a plan.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ASSURANCE / SAFETY ============================== -->
+    <section id="safety" class="bg-background-alt py-24 sm:py-28">
+      <div class="container-page">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <div class="flex justify-center"><span class="eyebrow">Your safety</span></div>
+          <h2 class="heading-display mt-5 text-[2.1rem] sm:text-4xl lg:text-[2.85rem]">Built to be <em>trusted.</em></h2>
+          <p class="mt-4 leading-relaxed text-muted-foreground">Real money deserves real safeguards. Here's exactly how we protect you and your business.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal group flex flex-col rounded-xl border border-border bg-card p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[var(--shadow-md)]">
+            <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="file-signature" class="h-5 w-5"></i></span>
+            <h3 class="mt-5 font-display text-base font-bold">Written contracts</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Every agreement is in writing with clear, plain-language terms — agreed before a single krone moves.</p>
+          </div>
+          <div class="reveal group flex flex-col rounded-xl border border-border bg-card p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[var(--shadow-md)]">
+            <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="lock" class="h-5 w-5"></i></span>
+            <h3 class="mt-5 font-display text-base font-bold">Your data, protected</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">GDPR-compliant handling. Your information is used only to assess your application — never sold.</p>
+          </div>
+          <div class="reveal group flex flex-col rounded-xl border border-border bg-card p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[var(--shadow-md)]">
+            <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="receipt-text" class="h-5 w-5"></i></span>
+            <h3 class="mt-5 font-display text-base font-bold">No hidden fees</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">What's in the contract is what you pay. No setup costs, no surprises, no asterisks.</p>
+          </div>
+          <div class="reveal group flex flex-col rounded-xl border border-border bg-card p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[var(--shadow-md)]">
+            <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground"><i data-lucide="key-round" class="h-5 w-5"></i></span>
+            <h3 class="mt-5 font-display text-base font-bold">You keep control</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Prefer financial-only support? Choose it and retain 100% ownership of your company.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TESTIMONIALS ============================== -->
+    <section id="founders" class="container-page py-24 sm:py-28">
+      <div class="reveal max-w-2xl">
+        <span class="eyebrow">Founder stories</span>
+        <h2 class="heading-display mt-5 text-[2.1rem] sm:text-4xl lg:text-[2.85rem]">Built on <em>trust.</em></h2>
+      </div>
+
+      <div class="mt-14 grid gap-5 md:grid-cols-3">
+        <figure class="reveal flex flex-col rounded-xl border border-border bg-card p-7">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-0.5 text-primary" role="img" aria-label="5 / 5"><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i></div>
+            <i data-lucide="quote" class="h-7 w-7 text-primary/25"></i>
+          </div>
+          <blockquote class="mt-5 flex-1 text-pretty leading-relaxed text-foreground">They actually read my application and called me the same week. No deck, no jargon — just a real conversation.</blockquote>
+          <figcaption class="mt-7 flex items-center gap-3 border-t border-border pt-5">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-mono text-[11px] font-semibold text-primary">SL</span>
+            <div><div class="text-sm font-semibold text-foreground">Sofie Lund</div><div class="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">DK · Café Nord · Aarhus</div></div>
+          </figcaption>
+        </figure>
+        <figure class="reveal flex flex-col rounded-xl border border-border bg-card p-7">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-0.5 text-primary" role="img" aria-label="5 / 5"><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i></div>
+            <i data-lucide="quote" class="h-7 w-7 text-primary/25"></i>
+          </div>
+          <blockquote class="mt-5 flex-1 text-pretty leading-relaxed text-foreground">The bank said no three times. Micro Invest said yes in a week — and believed in the idea, not just the numbers.</blockquote>
+          <figcaption class="mt-7 flex items-center gap-3 border-t border-border pt-5">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-mono text-[11px] font-semibold text-primary">MH</span>
+            <div><div class="text-sm font-semibold text-foreground">Markus Hansen</div><div class="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">NO · Loop Studio · Oslo</div></div>
+          </figcaption>
+        </figure>
+        <figure class="reveal flex flex-col rounded-xl border border-border bg-card p-7">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-0.5 text-primary" role="img" aria-label="5 / 5"><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i><i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i></div>
+            <i data-lucide="quote" class="h-7 w-7 text-primary/25"></i>
+          </div>
+          <blockquote class="mt-5 flex-1 text-pretty leading-relaxed text-foreground">The money came fast, but the advice afterwards is what really moved my business forward.</blockquote>
+          <figcaption class="mt-7 flex items-center gap-3 border-t border-border pt-5">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-mono text-[11px] font-semibold text-primary">AK</span>
+            <div><div class="text-sm font-semibold text-foreground">Astrid Karlsson</div><div class="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">SE · Vävd · Stockholm</div></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section id="about" class="py-24 sm:py-28">
+      <div class="container-page grid gap-12 md:grid-cols-2 md:items-center md:gap-16">
+        <div class="reveal">
+          <span class="eyebrow">Our philosophy</span>
+          <h2 class="heading-display mt-5 text-[2.1rem] sm:text-4xl lg:text-[2.85rem]">On human <em>terms.</em></h2>
+          <p class="mt-6 text-pretty leading-relaxed text-muted-foreground">We're not a bank. We're not a venture fund. We're a group of people who have built businesses ourselves and believe the next generation of founders shouldn't have to go through a bureaucratic machine to get a chance. We say yes to projects others reject — because we've sat on that side of the table ourselves.</p>
+          <p class="mt-6 font-mono text-[12px] uppercase tracking-[0.16em] text-primary">— The Micro Invest team</p>
+        </div>
+
+        <div class="reveal rounded-xl border border-border bg-card">
+          <div class="flex items-baseline justify-between gap-6 border-b border-border px-7 py-7">
+            <div class="stat-figure text-4xl text-foreground sm:text-5xl">100%</div>
+            <div class="max-w-[10rem] text-right font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">Private capital</div>
+          </div>
+          <div class="flex items-baseline justify-between gap-6 border-b border-border px-7 py-7">
+            <div class="stat-figure text-4xl text-foreground sm:text-5xl">7 days</div>
+            <div class="max-w-[10rem] text-right font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">To first reply</div>
+          </div>
+          <div class="flex items-baseline justify-between gap-6 px-7 py-7">
+            <div class="stat-figure text-4xl text-foreground sm:text-5xl">0 DKK</div>
+            <div class="max-w-[10rem] text-right font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">In hidden fees</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section id="faq" class="bg-background-alt py-24 sm:py-28">
+      <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="reveal lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+          <span class="eyebrow">Questions &amp; answers</span>
+          <h2 class="heading-display mt-5 text-[2.1rem] sm:text-4xl">What you'll want to know.</h2>
+          <p class="mt-4 text-sm leading-relaxed text-muted-foreground">Can't find your answer? Write to us at hej@micro-invest.ai.</p>
+        </div>
+
+        <div class="reveal lg:col-span-8">
+          <div class="border-y border-border">
+            <details class="acc-item px-1">
+              <summary class="acc-trigger">How much can I apply for?<i data-lucide="chevron-down" class="chev h-4 w-4"></i></summary>
+              <div class="acc-content">We typically invest from DKK 1,000 and up. The amount is agreed individually based on your situation.</div>
+            </details>
+            <details class="acc-item px-1">
+              <summary class="acc-trigger">Do you require equity?<i data-lucide="chevron-down" class="chev h-4 w-4"></i></summary>
+              <div class="acc-content">Not necessarily. You can choose between purely financial help or a model where we come in as co-owners.</div>
+            </details>
+            <details class="acc-item px-1">
+              <summary class="acc-trigger">How long does it take to get a reply?<i data-lucide="chevron-down" class="chev h-4 w-4"></i></summary>
+              <div class="acc-content">We respond to all applications within 7 days.</div>
+            </details>
+            <details class="acc-item px-1">
+              <summary class="acc-trigger">Are there fees or interest?<i data-lucide="chevron-down" class="chev h-4 w-4"></i></summary>
+              <div class="acc-content">No. All terms are in the contract — there are no hidden fees.</div>
+            </details>
+            <details class="acc-item px-1">
+              <summary class="acc-trigger">Can I apply from Norway or Sweden?<i data-lucide="chevron-down" class="chev h-4 w-4"></i></summary>
+              <div class="acc-content">Yes. We invest in founders in Denmark, Norway and Sweden.</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FINAL CTA ============================== -->
+    <section class="container-page py-24 sm:py-28">
+      <div class="reveal panel-navy relative overflow-hidden rounded-2xl px-8 py-16 text-center sm:px-12 sm:py-20">
+        <div class="pointer-events-none absolute inset-0 bg-grid opacity-[0.12]" aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-2xl">
+          <h2 class="heading-display text-[2.1rem] text-[hsl(var(--navy-foreground))] sm:text-4xl lg:text-[2.85rem]">
+            Ready to take <em class="text-[hsl(var(--primary-glow))]">the first step?</em>
+          </h2>
+          <p class="mt-5 text-[hsl(var(--navy-foreground))]/75">It takes under 10 minutes to fill out the application.</p>
+          <a href="#apply" class="btn-primary mt-9 bg-[hsl(var(--navy-foreground))] px-7 text-[hsl(var(--navy))] hover:bg-[hsl(var(--navy-foreground))]/90">
+            Start your application <i data-lucide="arrow-right" class="ml-1.5 h-4 w-4"></i>
+          </a>
+          <p class="mt-6 flex items-center justify-center gap-2 font-mono text-[12px] tracking-tight text-[hsl(var(--navy-foreground))]/70">
+            <i data-lucide="clock" class="h-4 w-4 text-[hsl(var(--primary-glow))]"></i> No commitment · A human reply within 7 days
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="border-t border-border bg-background-alt">
+    <div class="container-page grid gap-12 py-16 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <a href="#" aria-label="Micro Invest" class="group inline-flex items-center gap-2.5">
+          <span class="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-primary text-primary-foreground shadow-[var(--shadow-sm)]">
+            <svg viewBox="0 0 36 36" class="h-9 w-9" aria-hidden="true">
+              <rect x="9" y="20" width="3.5" height="7" rx="1" fill="currentColor" opacity="0.55" />
+              <rect x="16.25" y="15" width="3.5" height="12" rx="1" fill="currentColor" opacity="0.8" />
+              <rect x="23.5" y="9" width="3.5" height="18" rx="1" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="flex flex-col leading-none">
+            <span class="font-display text-[15px] font-bold tracking-tight text-foreground">Micro Invest</span>
+            <span class="mt-1 font-mono text-[9px] font-medium uppercase tracking-[0.24em] text-muted-foreground">Private Capital</span>
+          </span>
+        </a>
+        <p class="mt-6 max-w-sm text-lg font-medium leading-snug text-foreground">Private capital. Human terms.</p>
+        <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-primary">
+          <i data-lucide="shield-check" class="h-3.5 w-3.5"></i> No hidden fees
+        </div>
+      </div>
+      <div>
+        <h4 class="mb-5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Product</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#why" class="text-muted-foreground transition-colors hover:text-primary">Why us</a></li>
+          <li><a href="#how" class="text-muted-foreground transition-colors hover:text-primary">How it works</a></li>
+          <li><a href="#safety" class="text-muted-foreground transition-colors hover:text-primary">Safety</a></li>
+          <li><a href="#apply" class="text-muted-foreground transition-colors hover:text-primary">Start application</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mb-5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Contact</h4>
+        <ul class="space-y-3 text-sm text-muted-foreground">
+          <li class="flex items-center gap-2"><i data-lucide="mail" class="h-3.5 w-3.5 text-primary"></i> hej@micro-invest.ai</li>
+          <li class="flex items-center gap-2"><i data-lucide="map-pin" class="h-3.5 w-3.5 text-primary"></i> København · Oslo · Stockholm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-border">
+      <div class="container-page flex flex-wrap items-center justify-between gap-4 py-6 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+        <span>© 2026 Micro Invest</span>
+        <div class="flex gap-5">
+          <a href="#" class="transition-colors hover:text-foreground">Terms</a>
+          <a href="#" class="transition-colors hover:text-foreground">Privacy policy</a>
+          <a href="#" class="transition-colors hover:text-foreground">Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Icons
+    lucide.createIcons();
+
+    // Navbar scroll state
+    const nav = document.getElementById('navbar');
+    const onScroll = () => {
+      if (window.scrollY > 8) {
+        nav.classList.add('border-border', 'bg-background/85', 'backdrop-blur-xl');
+        nav.classList.remove('border-transparent');
+      } else {
+        nav.classList.remove('border-border', 'bg-background/85', 'backdrop-blur-xl');
+        nav.classList.add('border-transparent');
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Mobile menu
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '-80px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
