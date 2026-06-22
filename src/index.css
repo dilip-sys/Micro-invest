@@ -2,146 +2,152 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Micro Invest design tokens — "Nordic Ledger": white paper, evergreen ink, mono data */
+html {
+  overflow-x: hidden;
+}
+
+/* Micro Invest design tokens — "Lime Ledger": warm paper, ink panels, lime capital accent */
 @layer base {
   :root {
-    /* Light theme — true white paper, green-black ink, evergreen capital accent */
-    --background: 0 0% 100%;
-    --background-alt: 100 16% 97%;
-    --foreground: 158 34% 11%;
+    /* Light theme — warm paper bg, near-black ink, electric lime accent */
+    --background: 48 18% 94%;
+    --background-alt: 48 20% 95%;
+    --foreground: 70 18% 7%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 158 34% 11%;
+    --card: 48 20% 95%;
+    --card-foreground: 70 18% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 158 34% 11%;
+    --popover-foreground: 70 18% 7%;
 
-    /* Primary = deep evergreen (capital / growth — the single confident color) */
-    --primary: 158 64% 22%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 152 48% 42%;
+    /* Primary = electric lime (capital / energy — the single confident color) */
+    --primary: 75 85% 62%;
+    --primary-foreground: 70 18% 7%;
+    --primary-glow: 78 70% 70%;
 
-    /* Secondary = deep evergreen ink (structure / dark panels) */
-    --secondary: 158 44% 12%;
-    --secondary-foreground: 100 20% 96%;
+    /* Secondary = near-black ink (structure / dark panels) */
+    --secondary: 120 6% 7%;
+    --secondary-foreground: 0 0% 100%;
 
-    /* Deep evergreen panel scale (keeps the legacy "navy" token name for app compat) */
-    --navy: 158 44% 11%;
-    --navy-foreground: 96 22% 95%;
+    /* Ink panel scale (keeps the legacy "navy" token name for app compat) */
+    --navy: 120 6% 7%;
+    --navy-foreground: 0 0% 100%;
 
     /* Warm human accent — used sparingly for one tonal band */
-    --sand: 36 40% 90%;
-    --sand-foreground: 30 28% 18%;
+    --sand: 48 26% 88%;
+    --sand-foreground: 70 18% 12%;
 
-    --muted: 100 14% 95%;
-    --muted-foreground: 158 9% 36%;
+    --muted: 48 20% 93%;
+    --muted-foreground: 70 5% 41%;
 
-    --accent: 158 64% 22%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 75 85% 62%;
+    --accent-foreground: 70 18% 7%;
 
     --destructive: 4 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 158 64% 30%;
-    --warning: 36 90% 44%;
+    --success: 140 46% 33%;
+    --warning: 37 91% 55%;
+    --star: 37 91% 55%;
 
-    --border: 100 12% 89%;
-    --input: 100 12% 86%;
-    --ring: 158 64% 22%;
+    --border: 48 15% 89%;
+    --input: 48 15% 86%;
+    --ring: 75 85% 50%;
 
     --surface: 0 0% 100%;
-    --surface-elevated: 100 22% 99%;
-    --hairline: 158 34% 11% / 0.08;
+    --surface-elevated: 48 22% 97%;
+    --hairline: 70 18% 7% / 0.08;
 
-    --radius: 0.625rem;
-    --radius-sm: 0.375rem;
-    --radius-lg: 1rem;
+    --radius: 0.75rem;
+    --radius-sm: 0.5rem;
+    --radius-lg: 1.25rem;
 
-    --shadow-sm: 0 1px 2px hsl(158 34% 11% / 0.06);
-    --shadow-md: 0 14px 34px -16px hsl(158 34% 11% / 0.16);
-    --shadow-lg: 0 40px 80px -32px hsl(158 44% 11% / 0.28);
-    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.14), 0 20px 44px -18px hsl(var(--primary) / 0.34);
+    --shadow-sm: 0 1px 2px hsl(70 18% 7% / 0.06);
+    --shadow-md: 0 14px 34px -16px hsl(70 18% 7% / 0.18);
+    --shadow-lg: 0 40px 80px -32px hsl(70 18% 7% / 0.30);
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.30), 0 20px 44px -18px hsl(var(--primary) / 0.40);
 
-    --gradient-hero: radial-gradient(1100px 520px at 50% -10%, hsl(var(--primary) / 0.07), transparent 60%);
+    --gradient-hero: radial-gradient(1100px 520px at 50% -10%, hsl(var(--primary) / 0.10), transparent 60%);
     --gradient-card: linear-gradient(180deg, hsl(var(--surface)) 0%, hsl(var(--surface-elevated)) 100%);
     --gradient-accent: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%);
-    --gradient-navy: linear-gradient(165deg, hsl(158 42% 13%) 0%, hsl(160 48% 7%) 100%);
+    --gradient-navy: linear-gradient(165deg, hsl(120 6% 8%) 0%, hsl(120 8% 5%) 100%);
 
-    --font-display: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 158 34% 11%;
-    --sidebar-primary: 158 64% 22%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 100 14% 95%;
-    --sidebar-accent-foreground: 158 34% 11%;
-    --sidebar-border: 100 12% 89%;
-    --sidebar-ring: 158 64% 22%;
+    --sidebar-foreground: 70 18% 7%;
+    --sidebar-primary: 75 85% 50%;
+    --sidebar-primary-foreground: 70 18% 7%;
+    --sidebar-accent: 48 20% 93%;
+    --sidebar-accent-foreground: 70 18% 7%;
+    --sidebar-border: 48 15% 89%;
+    --sidebar-ring: 75 85% 50%;
   }
 
   .dark {
-    /* Dark theme — deep evergreen-black, warm white, luminous green */
-    --background: 160 40% 5%;
-    --background-alt: 160 34% 7%;
-    --foreground: 96 22% 95%;
+    /* Dark theme — near-black ink, warm white, electric lime */
+    --background: 120 6% 7%;
+    --background-alt: 120 5% 10%;
+    --foreground: 0 0% 100%;
 
-    --card: 160 34% 8%;
-    --card-foreground: 96 22% 95%;
+    --card: 100 7% 11%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 160 38% 6%;
-    --popover-foreground: 96 22% 95%;
+    --popover: 120 6% 9%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 150 54% 46%;
-    --primary-foreground: 160 45% 6%;
-    --primary-glow: 148 60% 58%;
+    --primary: 75 85% 62%;
+    --primary-foreground: 70 18% 7%;
+    --primary-glow: 78 70% 70%;
 
-    --secondary: 96 22% 95%;
-    --secondary-foreground: 160 45% 6%;
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 70 18% 7%;
 
-    --navy: 160 40% 9%;
-    --navy-foreground: 96 22% 95%;
+    --navy: 120 6% 7%;
+    --navy-foreground: 0 0% 100%;
 
-    --sand: 36 16% 18%;
-    --sand-foreground: 36 30% 88%;
+    --sand: 48 8% 16%;
+    --sand-foreground: 48 24% 86%;
 
-    --muted: 160 22% 14%;
-    --muted-foreground: 96 10% 64%;
+    --muted: 100 6% 15%;
+    --muted-foreground: 80 4% 66%;
 
-    --accent: 150 54% 46%;
-    --accent-foreground: 160 45% 6%;
+    --accent: 75 85% 62%;
+    --accent-foreground: 70 18% 7%;
 
     --destructive: 4 72% 56%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 150 54% 50%;
-    --warning: 36 90% 56%;
+    --success: 140 46% 46%;
+    --warning: 37 91% 60%;
+    --star: 37 91% 58%;
 
-    --border: 160 20% 16%;
-    --input: 160 20% 16%;
-    --ring: 150 54% 46%;
+    --border: 100 6% 18%;
+    --input: 100 6% 18%;
+    --ring: 75 85% 62%;
 
-    --surface: 160 34% 8%;
-    --surface-elevated: 160 32% 11%;
-    --hairline: 96 22% 95% / 0.08;
+    --surface: 100 7% 11%;
+    --surface-elevated: 100 6% 14%;
+    --hairline: 0 0% 100% / 0.10;
 
     --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.45);
     --shadow-md: 0 14px 38px -14px hsl(0 0% 0% / 0.6);
     --shadow-lg: 0 40px 90px -28px hsl(0 0% 0% / 0.7);
-    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.3), 0 24px 60px -20px hsl(var(--primary) / 0.4);
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.35), 0 24px 60px -20px hsl(var(--primary) / 0.45);
 
     --gradient-hero: radial-gradient(1100px 520px at 50% -10%, hsl(var(--primary) / 0.14), transparent 60%);
-    --gradient-navy: linear-gradient(165deg, hsl(160 36% 10%) 0%, hsl(162 44% 5%) 100%);
+    --gradient-navy: linear-gradient(165deg, hsl(120 6% 9%) 0%, hsl(120 8% 5%) 100%);
 
-    --sidebar-background: 160 34% 8%;
-    --sidebar-foreground: 96 18% 90%;
-    --sidebar-primary: 150 54% 46%;
-    --sidebar-primary-foreground: 160 45% 6%;
-    --sidebar-accent: 160 22% 14%;
-    --sidebar-accent-foreground: 96 22% 95%;
-    --sidebar-border: 160 20% 16%;
-    --sidebar-ring: 150 54% 46%;
+    --sidebar-background: 100 7% 11%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-primary: 75 85% 62%;
+    --sidebar-primary-foreground: 70 18% 7%;
+    --sidebar-accent: 100 6% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 100 6% 18%;
+    --sidebar-ring: 75 85% 62%;
   }
 
   * { @apply border-border; }
@@ -197,17 +203,27 @@
     .animate-float { animation: none; }
   }
 
-  /* Soft evergreen aurora glow used behind the hero visual */
+  /* Soft lime aurora glow used behind the hero visual */
   .aurora {
     background:
-      radial-gradient(42% 50% at 72% 28%, hsl(var(--primary) / 0.16), transparent 70%),
-      radial-gradient(46% 56% at 18% 82%, hsl(var(--primary-glow) / 0.14), transparent 70%);
+      radial-gradient(42% 50% at 72% 28%, hsl(var(--primary) / 0.30), transparent 70%),
+      radial-gradient(46% 56% at 18% 82%, hsl(var(--primary-glow) / 0.24), transparent 70%);
   }
 
   /* Highlighter mark used under emphasised hero words */
   .mark-underline {
-    background-image: linear-gradient(transparent 64%, hsl(var(--primary) / 0.20) 64%);
+    background-image: linear-gradient(transparent 64%, hsl(var(--primary) / 0.40) 64%);
     background-repeat: no-repeat;
+  }
+
+  /* Solid lime highlight box — clones across line breaks */
+  .mark-lime {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    padding: 0 0.1em;
+    border-radius: 0.18em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 }
 
@@ -225,9 +241,18 @@
 
   .heading-display {
     font-family: var(--font-display);
-    @apply text-balance font-bold leading-[1.02] tracking-[-0.02em];
+    @apply text-balance font-extrabold leading-[1.04] tracking-[-0.025em];
   }
-  .heading-display em { @apply not-italic text-primary; }
+  .heading-display em { @apply italic font-bold; }
+
+  /* Pill chip with a lime status dot — the new structural label */
+  .chip-dot {
+    @apply inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-[12.5px] text-muted-foreground;
+  }
+  .chip-dot::before {
+    content: "";
+    @apply h-[7px] w-[7px] shrink-0 rounded-full bg-primary;
+  }
 
   .card-elevated {
     background: hsl(var(--surface));

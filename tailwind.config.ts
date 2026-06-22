@@ -57,6 +57,7 @@ export default {
         },
         success: "hsl(var(--success))",
         warning: "hsl(var(--warning))",
+        star: "hsl(var(--star))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -75,8 +76,8 @@ export default {
         xl: "var(--radius-lg)",
       },
       fontFamily: {
-        display: ["Schibsted Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
-        sans: ["Schibsted Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["Hanken Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["Hanken Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       backgroundImage: {
