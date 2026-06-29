@@ -12,6 +12,14 @@ dist
 dist-ssr
 *.local
 
+# Local env files (secrets / keys)
+.env
+.env.*
+!.env.example
+
+# Supabase CLI scratch state
+supabase/.temp/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
